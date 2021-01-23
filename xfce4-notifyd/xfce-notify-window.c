@@ -856,12 +856,12 @@ xfce_notify_window_set_icon_name(XfceNotifyWindow *window,
               pix = gdk_pixbuf_new_from_file_at_size(filename, w, h, NULL);
             g_free(filename);
           }
-        else
-          pix = gtk_icon_theme_load_icon(gtk_icon_theme_get_default(),
-                                       icon_name,
-                                       w,
-                                       GTK_ICON_LOOKUP_FORCE_SIZE,
-                                       NULL);
+        else {
+            pix = NULL;
+            gtk_image_set_from_icon_name(GTK_IMAGE(window->icon), icon_name, GTK_ICON_SIZE_DIALOG);
+            gtk_widget_show(window->icon_box);
+            icon_set = TRUE;
+          }
 
         if(pix) {
             gtk_image_set_from_pixbuf(GTK_IMAGE(window->icon), pix);
